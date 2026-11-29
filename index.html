@@ -57,6 +57,7 @@
     <button class="primary" id="go">Check</button>
     <button id="override" hidden>I was right — count it</button>
     <button id="reveal">I don’t know</button>
+    <button id="reset" style="margin-left:auto">Reset</button>
   </div>
   <div class="macrons" id="macrons">Type a macron: <button>ā</button><button>ē</button><button>ī</button><button>ō</button><button>ū</button></div>
 </div>
@@ -161,6 +162,7 @@ $('override').onclick=override;
 $('answer').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('go').click();}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&state==='shown'&&document.activeElement!==$('go')&&document.activeElement!==$('override')){e.preventDefault();next();}});
 $('again').onclick=()=>start(WORDS);
+$('reset').onclick=()=>start(WORDS);
 $('againMissed').onclick=()=>start([...missed]);
 document.querySelectorAll('.modes button').forEach(b=>b.onclick=()=>{
   mode=b.dataset.mode;document.querySelectorAll('.modes button').forEach(x=>x.setAttribute('aria-pressed',x===b));start(WORDS);});
